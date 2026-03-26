@@ -1,0 +1,32 @@
+<view class="page" wx:if="{{!loading && product}}">
+  <image src="{{product.image}}" mode="aspectFill" class="detail-img" />
+
+  <view class="detail-body">
+    <view class="detail-name">{{product.name}}</view>
+    <view class="detail-sub">{{product.subtitle}}</view>
+    <view class="detail-price-row">
+      <text class="detail-price-symbol">¥</text>
+      <text class="detail-price">{{product.price}}</text>
+      <text class="detail-price-original" wx:if="{{product.original_price > product.price}}">¥{{product.original_price}}</text>
+    </view>
+    <view class="detail-tags">
+      <van-tag wx:if="{{product.is_hot}}" type="warning" class="tag-hot">热销</van-tag>
+      <van-tag wx:if="{{product.is_new}}" type="primary" class="tag-new">新品</van-tag>
+    </view>
+    <view class="divider"></view>
+    <view class="detail-desc-title">商品介绍</view>
+    <view class="detail-desc">{{product.description || '暂无介绍'}}</view>
+  </view>
+
+  <!-- 底部购买栏 -->
+  <view class="bottom-bar">
+    <view class="qty-bar">
+      <view class="qty-btn" bindtap="subQty">−</view>
+      <text class="qty-num">{{quantity}}</text>
+      <view class="qty-btn" bindtap="addQty">+</view>
+    </view>
+    <view class="cart-btn" bindtap="goCart">购物车</view>
+    <view class="buy-btn" bindtap="addToCart">加入购物车</view>
+  </view>
+</view>
+<view class="loading" wx:if="{{loading}}">加载中...</view>

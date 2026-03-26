@@ -1,0 +1,15 @@
+<view class="page">
+  <view class="page-title">分类管理</view>
+  <view class="card">
+    <view class="add-row">
+      <input class="form-input" style="flex:1" placeholder="新分类名称" value="{{name}}" bindinput="onField" />
+      <button class="btn-primary" style="margin-left:16rpx;width:200rpx;height:80rpx;line-height:80rpx;font-size:26rpx" bindtap="addCategory">添加</button>
+    </view>
+  </view>
+  <view class="card" wx:for="{{categories}}" wx:key="id">
+    <view class="list-item">
+      <text class="list-value">{{item.name}}</text>
+      <view class="action-btn danger sm" bindtap="deleteCat" data-cat="{{item}}">删除</view>
+    </view>
+  </view>
+</view>

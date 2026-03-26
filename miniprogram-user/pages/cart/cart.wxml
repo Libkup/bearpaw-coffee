@@ -1,0 +1,41 @@
+<view class="page">
+  <view class="page-title">购物车</view>
+
+  <view wx:if="{{cart.length === 0}}" class="empty-state">
+    <text class="empty-icon">🛒</text>
+    <text class="empty-text">购物车是空的</text>
+    <navigator url="/pages/menu/menu" class="browse-btn">去逛逛</navigator>
+  </view>
+
+  <view wx:else>
+    <view class="cart-list">
+      <view class="cart-item" wx:for="{{cart}}" wx:key="product_id">
+        <image src="{{item.product_image}}" mode="aspectFill" class="cart-img" />
+        <view class="cart-body">
+          <view class="cart-name">{{item.product_name}}</view>
+          <view class="cart-price-row">
+            <text class="price-symbol">¥</text>
+            <text class="price">{{item.product_price}}</text>
+          </view>
+          <view class="cart-qty-row">
+            <view class="qty-btn sm" bindtap="sub" data-item="{{item}}">−</view>
+            <text class="qty-num sm">{{item.quantity}}</text>
+            <view class="qty-btn sm" bindtap="add" data-item="{{item}}">+</view>
+            <view class="delete-btn" bindtap="remove" data-item="{{item}}">删除</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部栏 -->
+    <view class="bottom-bar">
+      <view class="total-info">
+        <text class="total-label">合计</text>
+        <text class="total-price-symbol">¥</text>
+        <text class="total-price">{{total}}</text>
+      </view>
+      <view class="clear-btn" bindtap="clearCart">清空</view>
+      <view class="order-btn" bindtap="goOrder">去下单</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,5 @@
+.form-row { display: flex; }
+.switch-row { display: flex; justify-content: space-between; align-items: center; padding: 20rpx 0; border-bottom: 1rpx solid #F0F0F5; }
+.switch-label { font-size: 28rpx; color: #1A1A2E; }
+.page-title { font-size: 36rpx; font-weight: 700; color: #1A1A2E; padding: 32rpx 32rpx 0; }
+.submit-bar { padding: 24rpx 32rpx; }

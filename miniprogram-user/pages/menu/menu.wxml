@@ -1,0 +1,40 @@
+<view class="page">
+  <!-- 分类导航 -->
+  <scroll-view class="cat-scroll" scroll-x enable-flex>
+    <view class="cat-list">
+      <view class="cat-btn {{currentCategory === -1 ? 'active' : ''}}" bindtap="switchCategory" data-idx="-1">全部</view>
+      <view class="cat-btn {{currentCategory === index ? 'active' : ''}"
+        wx:for="{{categories}}" wx:key="id" bindtap="switchCategory" data-idx="{{index}}">
+        {{item.name}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 商品列表 -->
+  <view class="product-list" wx:if="{{!loading}}">
+    <view wx:for="{{products}}" wx:key="id" class="product-item" bindtap="goToDetail" data-id="{{item.id}}">
+      <image src="{{item.image}}" mode="aspectFill" class="product-img" />
+      <view class="product-body">
+        <view class="product-name">{{item.name}}</view>
+        <view class="product-sub">{{item.subtitle}}</view>
+        <view class="product-bottom">
+          <view class="price-row">
+            <text class="price-symbol">¥</text>
+            <text class="price">{{item.price}}</text>
+            <text class="price-original" wx:if="{{item.original_price > item.price}}">¥{{item.original_price}}</text>
+          </view>
+          <view class="add-btn" catchtap="addToCart" data-product="{{item}}">+</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{products.length === 0}}">
+      <text class="empty-icon">☕</text>
+      <text class="empty-text">暂无商品</text>
+    </view>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

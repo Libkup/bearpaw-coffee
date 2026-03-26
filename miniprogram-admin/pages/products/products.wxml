@@ -1,0 +1,29 @@
+<view class="page">
+  <view class="page-header">
+    <text class="page-title">商品管理</text>
+    <view class="add-btn" bindtap="addProduct">+ 新增</view>
+  </view>
+
+  <view wx:if="{{!loading}}">
+    <view wx:for="{{products}}" wx:key="id" class="product-row card">
+      <image src="{{item.image}}" mode="aspectFill" class="product-thumb" />
+      <view class="product-info">
+        <view class="product-name">{{item.name}}</view>
+        <view class="product-sub">{{item.subtitle}}</view>
+        <view class="product-price">¥{{item.price}}</view>
+      </view>
+      <view class="product-actions">
+        <view class="action-btn edit" bindtap="editProduct" data-id="{{item.id}}">编辑</view>
+        <view class="action-btn {{item.status === 1 ? 'off' : 'on'}}" bindtap="toggleStatus" data-product="{{item}}">
+          {{item.status === 1 ? '下架' : '上架'}}
+        </view>
+        <view class="action-btn danger" bindtap="deleteProduct" data-product="{{item}}">删除</view>
+      </view>
+    </view>
+    <view class="empty-state" wx:if="{{products.length === 0}}">
+      <text class="empty-icon">📦</text>
+      <text class="empty-text">暂无商品</text>
+    </view>
+  </view>
+  <view class="loading" wx:if="{{loading}}">加载中...</view>
+</view>

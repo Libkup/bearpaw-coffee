@@ -1,0 +1,17 @@
+.order-list { padding: 0 24rpx; }
+.order-card { margin-bottom: 20rpx; }
+.order-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12rpx; }
+.order-no { font-size: 26rpx; color: #8D8DA0; font-family: monospace; }
+.order-status { font-size: 24rpx; font-weight: 600; }
+.s-pending { color: #FF9800; }
+.s-confirmed, .s-preparing, .s-ready { color: #2196F3; }
+.s-completed { color: #4CAF50; }
+.s-cancelled { color: #BDBDBD; }
+.order-info { font-size: 28rpx; color: #1A1A2E; margin-bottom: 8rpx; }
+.order-total { font-size: 32rpx; font-weight: 700; color: #1A1A2E; margin-bottom: 8rpx; }
+.order-time { font-size: 22rpx; color: #BDBDBD; margin-bottom: 16rpx; }
+.order-actions { display: flex; gap: 12rpx; flex-wrap: wrap; }
+.action-btn { background: #1A1A2E; color: #FFF; border-radius: 8rpx; padding: 12rpx 24rpx; font-size: 24rpx; }
+.action-btn.confirm { background: #4CAF50; }
+.action-btn.cancel { background: #FF4757; }
+.page-title { font-size: 36rpx; font-weight: 700; color: #1A1A2E; padding: 32rpx 32rpx 0; }

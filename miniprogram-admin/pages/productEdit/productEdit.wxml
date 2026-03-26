@@ -1,0 +1,48 @@
+<view class="page">
+  <view class="page-title">{{id ? '编辑商品' : '新增商品'}}</view>
+
+  <view class="card">
+    <view class="form-group">
+      <text class="form-label">商品名称 *</text>
+      <input class="form-input" placeholder="例如：美式咖啡" value="{{form.name}}" data-key="name" bindinput="onField" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">副标题</text>
+      <input class="form-input" placeholder="例如：Americano · 无糖零卡" value="{{form.subtitle}}" data-key="subtitle" bindinput="onField" />
+    </view>
+    <view class="form-row">
+      <view class="form-group" style="flex:1">
+        <text class="form-label">售价(元) *</text>
+        <input class="form-input" type="digit" placeholder="22" value="{{form.price}}" data-key="price" bindinput="onField" />
+      </view>
+      <view class="form-group" style="flex:1;margin-left:24rpx">
+        <text class="form-label">原价(元)</text>
+        <input class="form-input" type="digit" placeholder="28" value="{{form.original_price}}" data-key="original_price" bindinput="onField" />
+      </view>
+    </view>
+    <view class="form-group">
+      <text class="form-label">商品图片URL</text>
+      <input class="form-input" placeholder="https://..." value="{{form.image}}" data-key="image" bindinput="onField" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">商品介绍</text>
+      <textarea class="form-textarea" placeholder="商品描述..." value="{{form.description}}" data-key="description" bindinput="onField" />
+    </view>
+    <view class="switch-row">
+      <text class="switch-label">热销</text>
+      <switch checked="{{form.is_hot}}" data-key="is_hot" bindchange="onSwitch" color="#1A1A2E" />
+    </view>
+    <view class="switch-row">
+      <text class="switch-label">新品</text>
+      <switch checked="{{form.is_new}}" data-key="is_new" bindchange="onSwitch" color="#1A1A2E" />
+    </view>
+    <view class="switch-row">
+      <text class="switch-label">上架</text>
+      <switch checked="{{form.status === 1}}" data-key="status" bindchange="onSwitch" color="#1A1A2E" />
+    </view>
+  </view>
+
+  <view class="submit-bar safe-bottom">
+    <button class="btn-primary" loading="{{submitting}}" bindtap="submit">保存</button>
+  </view>
+</view>

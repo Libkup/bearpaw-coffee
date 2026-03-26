@@ -1,0 +1,92 @@
+<view class="page">
+  <!-- 品牌头部 -->
+  <view class="brand-header">
+    <view class="brand-logo">
+      <text class="brand-icon">🐻</text>
+      <view>
+        <view class="brand-name">熊掌咖啡</view>
+        <view class="brand-slogan">好咖啡，值得细品</view>
+      </view>
+    </view>
+    <view class="header-msg" bindtap="goToMenuAll">📋 菜单</view>
+  </view>
+
+  <!-- Banner 轮播 -->
+  <swiper class="banner" autoplay circular indicator-dots indicator-color="rgba(255,255,255,0.4)" indicator-active-color="#FFF" bindchange="onBannerChange">
+    <swiper-item wx:for="{{bannerList}}" wx:key="id">
+      <image src="{{item.image}}" mode="aspectFill" class="banner-img" />
+      <view class="banner-overlay">
+        <text class="banner-title">{{item.title}}</text>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 分类导航 -->
+  <view class="category-row">
+    <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="goToMenu" data-id="{{item.id}}">
+      <view class="cat-icon">{{['☕','🍵','🧋','🍰','🎁'][item.sort_order - 1] || '☕'}}</view>
+      <text class="cat-name">{{item.name}}</text>
+    </view>
+    <view class="category-item" bindtap="goToMenuAll">
+      <view class="cat-icon">📜</view>
+      <text class="cat-name">全部</text>
+    </view>
+  </view>
+
+  <!-- 热销推荐 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title">
+        <text class="section-icon">🔥</text>
+        <text>热销推荐</text>
+      </view>
+      <view class="section-more" bindtap="goToMenuAll">更多 ›</view>
+    </view>
+    <view class="product-grid">
+      <view class="product-card" wx:for="{{hotProducts}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+        <image src="{{item.image}}" mode="aspectFill" class="product-img" />
+        <view class="product-info">
+          <view class="product-name">{{item.name}}</view>
+          <view class="product-sub">{{item.subtitle}}</view>
+          <view class="product-bottom">
+            <view class="price-row">
+              <text class="price-symbol">¥</text>
+              <text class="price">{{item.price}}</text>
+              <text class="price-original" wx:if="{{item.original_price > item.price}}">¥{{item.original_price}}</text>
+            </view>
+            <view class="add-btn" catchtap="goToDetail" data-id="{{item.id}}">+</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 新品上市 -->
+  <view class="section" wx:if="{{newProducts.length > 0}}">
+    <view class="section-header">
+      <view class="section-title">
+        <text class="section-icon">✨</text>
+        <text>新品上市</text>
+      </view>
+    </view>
+    <view class="product-list">
+      <view class="product-row" wx:for="{{newProducts}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+        <image src="{{item.image}}" mode="aspectFill" class="product-row-img" />
+        <view class="product-row-info">
+          <view class="product-name">{{item.name}}</view>
+          <view class="product-sub">{{item.subtitle}}</view>
+          <view class="product-bottom">
+            <view class="price-row">
+              <text class="price-symbol">¥</text>
+              <text class="price">{{item.price}}</text>
+            </view>
+            <view class="add-btn small">+</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部安全区 -->
+  <view style="height: 40rpx;"></view>
+</view>

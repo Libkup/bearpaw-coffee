@@ -1,0 +1,17 @@
+{
+  "pages": [
+    "pages/staffLogin/staffLogin",
+    "pages/dashboard/dashboard",
+    "pages/products/products",
+    "pages/productEdit/productEdit",
+    "pages/categories/categories",
+    "pages/orders/orders"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1A1A2E",
+    "navigationBarTitleText": "熊掌咖啡管理",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F5F5FA"
+  }
+}

@@ -1,0 +1,54 @@
+<view class="page" wx:if="{{!loading && stats}}">
+  <view class="page-header">
+    <text class="page-title">🐻 熊掌咖啡管理</text>
+    <text class="page-date">{{stats.todayOrders}} 个订单</text>
+  </view>
+
+  <!-- 核心指标 -->
+  <view class="stats-grid">
+    <view class="stat-card">
+      <view class="stat-icon">💰</view>
+      <view class="stat-value">{{formatPrice(stats.todayRevenue)}}</view>
+      <view class="stat-label">今日营收</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-icon">📋</view>
+      <view class="stat-value">{{stats.todayOrders}}</view>
+      <view class="stat-label">今日订单</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-icon">⏳</view>
+      <view class="stat-value">{{stats.pendingOrders}}</view>
+      <view class="stat-label">待处理</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-icon">📦</view>
+      <view class="stat-value">{{stats.totalProducts}}</view>
+      <view class="stat-label">商品数</view>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-actions">
+    <view class="quick-btn" bindtap="goProducts">📦 商品管理</view>
+    <view class="quick-btn" bindtap="goOrders">📋 订单管理</view>
+  </view>
+
+  <!-- 待处理订单 -->
+  <view class="card">
+    <view class="card-title">待处理订单</view>
+    <view wx:if="{{stats.recentOrders.length === 0}}" class="empty-state" style="padding: 40rpx">
+      <text class="empty-icon">✅</text>
+      <text class="empty-text">暂无待处理订单</text>
+    </view>
+    <view wx:for="{{stats.recentOrders}}" wx:key="id" class="order-item" bindtap="goOrders">
+      <view class="order-no">{{item.order_no}}</view>
+      <view class="order-info">{{item.user_name}} · {{item.user_phone}}</view>
+      <view class="order-right">
+        <text class="order-price">¥{{item.total_price}}</text>
+        <text class="order-status pending">待接单</text>
+      </view>
+    </view>
+  </view>
+</view>
+<view class="loading" wx:if="{{loading}}">加载中...</view>
